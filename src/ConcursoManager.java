@@ -67,4 +67,15 @@ public class ConcursoManager {
             estadisticasRec(actual.getDer(), sumaEdad, total, principiantes, intermedios, avanzados);
         }
     }
+    public boolean matriculaExiste(int matricula) {
+        return buscarMatricula(raiz, matricula);
+    }
+
+    private boolean buscarMatricula(Nodo actual, int matricula) {
+        if (actual == null) return false;
+        int actualMat = actual.getDato().getMatricula();
+        if (matricula == actualMat) return true;
+        if (matricula < actualMat) return buscarMatricula(actual.getIzq(), matricula);
+        else return buscarMatricula(actual.getDer(), matricula);
+    }
 }
